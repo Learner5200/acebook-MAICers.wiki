@@ -16,11 +16,11 @@
 `git push heroku master`
   * We can also make it so this happens automatically using Travis CI etc.
 
-** Building **
+**Building**
 - Heroku will take our source code, Gemfile and something called a **procfile** (which contains commands we want to execute when the app runs), and use them to build a 'slug' (all the code needed to run)
 - Will load a **dyno** (a container with all the right environment stuff) and run our code in that
 
-** Add ons **
+**Add ons**
 - Heroku has a large marketplace of add-ons we can get.
 
 
