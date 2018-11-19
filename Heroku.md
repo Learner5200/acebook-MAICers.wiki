@@ -3,6 +3,25 @@
 - Heroku will host our web app for us
 - Heroku is cloud-based
 - Once we've set it up, our app will automatically 'deploy' to heroku on a git push/merge. Then anyone can navigate to the url and check it out.
+- Heroku will take our source code and Gemfile and use them to build the application
+
+
+
+**Deployment**
+
+* Must be using Postgres as the database
+* When you create an application on Heroku, it associates a new Git remote, typically named heroku, with the local Git repository for your application.
+  * As a result, deploying code is just the familiar git push, but to the heroku remote instead:
+
+`git push heroku master`
+  * We can also make it so this happens automatically using Travis CI etc.
+
+** Building **
+- Heroku will take our source code, Gemfile and something called a **procfile** (which contains commands we want to execute when the app runs), and use them to build a 'slug' (all the code needed to run)
+- Will load a **dyno** (a container with all the right environment stuff) and run our code in that
+
+** Add ons **
+- Heroku has a large marketplace of add-ons we can get.
 
 
 
