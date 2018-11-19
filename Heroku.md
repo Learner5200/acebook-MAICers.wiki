@@ -23,6 +23,11 @@
   - For Heroku to use your Procfile, add the Procfile to the root directory of your application, then push to Heroku
 - Will load a **dyno** (a container with all the right environment stuff) and run our code in that
 
+**Config**
+- Can define config vars that will be loaded as environmental variables for your app to use wherever it's deployed
+- If you use `heroku local`, it will take the config from a .env file in your repo
+- Running `heroku config` will tell you what config vars you have
+
 **Add ons**
 - Heroku has a large marketplace of add-ons we can get.
 
