@@ -27,3 +27,4 @@
 
 
 For more info, look here: https://devcenter.heroku.com/articles/how-heroku-works
+And also here: https://devcenter.heroku.com/articles/getting-started-with-ruby
