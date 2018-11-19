@@ -18,6 +18,8 @@
 
 **Building**
 - Heroku will take our source code, Gemfile and something called a **procfile** (which contains commands we want to execute when the app runs), and use them to build a 'slug' (all the code needed to run)
+- A Procfile is not technically required to deploy simple apps written in most Heroku-supported languages—the platform automatically detects the language and creates a default web process type to boot the application server. However, creating an explicit Procfile is recommended for greater control and flexibility over your app.
+  - For Heroku to use your Procfile, add the Procfile to the root directory of your application, then push to Heroku
 - Will load a **dyno** (a container with all the right environment stuff) and run our code in that
 
 **Add ons**
