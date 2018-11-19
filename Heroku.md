@@ -4,6 +4,7 @@
 - Heroku is cloud-based
 - Once we've set it up, our app will automatically 'deploy' to heroku on a git push/merge. Then anyone can navigate to the url and check it out.
 - Heroku will take our source code and Gemfile and use them to build the application
+  - it will run `bundle install` etc.
 
 
 
