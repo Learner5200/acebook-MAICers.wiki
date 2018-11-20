@@ -4,11 +4,43 @@
   * If you do want to do it explicitly, use e.g. `render "edit"` (if it's governed by the same controller/resource), or `render "products/edit"` (if it's governened by another).
   * In fact, Rails is so clever that you don't even need an explicit #index method in the controller - if you have a '/index' view, it will just take you there.
 
-## Root
+### Root
 
 * In `config/routes.rb`, inside the block, use `root to: 'nameofyourroute` to set the view that will be shown when the user visits '/'.
   * e.g. `root to: 'pages#index'` will map to the index method of a PagesController (which I think is automatically/implicitly defined), which will look for `app/views/pages/index.html.erb` and render it.
   * but you need to make a controller method if you want any logic, instance variables, etc.
+
+### Nested routing
+* Some resources are naturally children of others: e.g. posts and comments.
+* to represent this, write:
+```
+resources :posts do
+  resources :comments
+end
+
+```
+* This will make normal routes for posts, and routes for comments on a particular post (`/posts/:post_id/comments`, etc.)
+* If you want to add the same kind of nested resource for different parents, can make a **concern** and include it like so to automatically generate the nested routes
+
+```
+concern :commentable do
+  resources :comments
+end
+
+resources :messages, concerns: :commentable
+```
+
+### Redirection
+
+* Can redirect any path to another using the `redirect` helper:
+
+```
+get '/stories', to: redirect("/articles")
+```
+
+### Helper methods/useful shortcuts
+
+* Can use helpers like posts_path, new_post_path etc. as variables corresponding to the routes for the posts index, or the new article form, respectively.
 
 
 For more info, see: 
