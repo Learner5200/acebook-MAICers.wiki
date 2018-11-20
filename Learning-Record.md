@@ -6,3 +6,7 @@ Monday 19th November:
 - Set up Heroku, app running on Heroku with automated deployment by Travis
 - Set up Travis CI
 - Set up Code quality, code coverage & code style tools
+
+Tuesday 20th November:
+
+- Worked on posting messages functionality 
