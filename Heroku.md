@@ -31,7 +31,8 @@
 **Add ons**
 - Heroku has a large marketplace of add-ons we can get.
 
-
+**500 error message**
+- run this command in terminal if getting 500 error message: heroku run rake db:migrate 
 
 
 For more info, look here: https://devcenter.heroku.com/articles/how-heroku-works
