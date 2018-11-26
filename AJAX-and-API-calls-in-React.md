@@ -1,4 +1,5 @@
-* React can be used with any library we like to do AJAX calls: e.g. [Axiox](https://github.com/axios/axios) [jQuery](https://api.jquery.com/jQuery.ajax/) AJAX, or just fetch.
+* React can be used with any library we like to do AJAX calls: e.g. [Axios](https://github.com/axios/axios) [jQuery](https://api.jquery.com/jQuery.ajax/) AJAX, or just fetch.
+* Axios looks like a slightly leaner, more intuitive alternative to fetch that still uses promises but cuts out the middle man and handles errors in a better way.
 * Apparently it's good to embed our AJAX calls inside a `componentDidMount()` method, which gets called at a point in the [component lifecycle](http://projects.wojtekmaj.pl/react-lifecycle-methods-diagram/) after the constructor and render method when a component is being created and inserted into the DOM. e.g:
 
 ```
