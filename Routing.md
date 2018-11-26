@@ -1,5 +1,7 @@
+### Basics
+
 * I think that the pathway is this:
-  * Draw a root in the routes file to match an HTTP request to a controller action (declaring a restful resource, e.g. `resources :posts` will draw some standard routes for you automatically).
+  * Draw a route in the routes file to match an HTTP request to a controller action (declaring a restful resource, e.g. `resources :posts` will draw some standard routes for you automatically).
   * The controller action will be automatically linked to a view with the right name (e.g. pages/index for PagesController#index) - no need to explicitly load an erb file. It will match any '[action_name].html.erb' in this way.
   * If you do want to do it explicitly, use e.g. `render "edit"` (if it's governed by the same controller/resource), or `render "products/edit"` (if it's governened by another).
   * In fact, Rails is so clever that you don't even need an explicit #index method in the controller - if you have a '/index' view, it will just take you there.
@@ -41,9 +43,13 @@ get '/stories', to: redirect("/articles")
 ### Helper methods/useful shortcuts
 
 * Can use helpers like posts_path, new_post_path etc. as variables corresponding to the routes for the posts index, or the new article form, respectively.
+  * To access a specific post (to view, edit, delete, etc), you must pass its id (post_path(:id)), or the object itself (post_path(@post)).
+  * You can also just redirect_to @post, and Rails will take you to the show page for that post's id.
+* When routes are nested, you must concatenate the names of the resources, and give the id of the parent resource, e.g. 'article_posts_path(:article_id)', or 'edit_article_post_path(:article_id, :post_id)'.
 
 
 For more info, see: 
 
 https://guides.rubyonrails.org/routing.html
 https://guides.rubyonrails.org/layouts_and_rendering.html#rendering-by-default-convention-over-configuration-in-action
+
